@@ -242,6 +242,38 @@ section.block{padding:60px 0 10px;scroll-margin-top:40px}
 .tip b{display:block;font-size:16px;color:var(--navy);margin-bottom:2px}
 .tip p{margin:0;font-size:15px}
 
+
+/* ===== branch switcher ===== */
+.br-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.br-lbl{font-size:12px;font-weight:800;color:var(--muted)}
+.br-pills button{border:2px solid var(--bc);background:#fff;color:var(--navy);border-radius:999px;padding:3px 10px 2px;font-size:13px;font-weight:800}
+.br-pills button[aria-selected=true]{background:var(--bc);color:#fff}
+.br-pills button:hover{filter:brightness(1.08)}
+/* ===== circuits ===== */
+.vibe-bar{top:52px}
+.circuits{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.circuit{background:var(--card);border-radius:16px;box-shadow:var(--soft);padding:16px 16px 14px;display:flex;flex-direction:column;border-top:6px solid var(--c)}
+.c-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.circuit .lineno{display:inline-flex;font-weight:900;font-size:12px;letter-spacing:.06em;color:#fff;background:var(--c);border-radius:999px;padding:3px 10px 2px}
+.c-dur{font-size:13px;font-weight:800;color:var(--muted)}
+.circuit h4{font-size:21px;margin:8px 0 2px;color:var(--navy)}
+.c-when{font-size:13px;color:var(--muted);font-weight:700}
+.c-vibes{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px}
+.c-vibes span{font-size:12px;font-weight:800;background:#f3f4f7;border-radius:999px;padding:2px 8px}
+.circuit ol{list-style:none;margin:0;padding:0;flex:1}
+.circuit li{position:relative;padding:0 0 10px 30px}
+.circuit li::before{content:"";position:absolute;left:4px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--c);z-index:1}
+.circuit li::after{content:"";position:absolute;left:11px;top:12px;bottom:-6px;width:4px;background:var(--c);opacity:.45}
+.circuit li:last-child::after{display:none}
+.stop{display:block;width:100%;text-align:left;background:none;border:0;padding:2px 6px 4px;margin-left:-6px;border-radius:8px;text-decoration:none;color:inherit;font-size:14px;line-height:1.35}
+.stop b{font-size:15px;color:var(--navy)}
+.stop span{display:block;color:var(--muted)}
+.stop .mini{display:inline;font-family:DotGothic16;color:#b37800;font-size:13px}
+.stop:hover{background:#f4f6fa}
+.stop.ext b{font-weight:700}
+.c-route{margin-top:8px;text-align:center;font-weight:800;font-size:14px;text-decoration:none;background:var(--navy);color:#fff;border-radius:10px;padding:9px}
+.c-route:hover{background:var(--navy2)}
+@media (max-width:760px){.vibe-bar{position:static}}
 footer{margin-top:70px;background:var(--navy);color:#d5deee;padding:0 0 44px;font-size:14px}
 footer .lines{height:10px;background:linear-gradient(90deg,var(--violet) 0 14.3%,var(--blue) 0 28.6%,var(--red) 0 42.9%,var(--yellow) 0 57.2%,var(--magenta) 0 71.5%,var(--green) 0 85.8%,var(--orange) 0)}
 footer .wrap{padding-top:28px}
@@ -274,6 +306,7 @@ footer .note{color:#9fb0cc;font-size:13px;margin-top:10px}
     <p class="lede">The places I actually send people to: where to eat, drink, wander and escape to. Laid out like a metro map, one station per neighbourhood, so you can do a whole area in one go. Every stop has its Google rating and the station to get off at.</p>
     <div class="hero-cta">
       <a href="#eat">🍽 <b id="stat-eat">—</b> places to eat &amp; drink</a>
+      <a href="#circuits">🚇 <b>15</b> circuits</a>
       <a href="#see">🎟 <b>13</b> things to see</a>
       <a href="#drive">🛣 <b>5</b> road trips</a>
       <a href="#fly">✈ <b>6</b> fly-aways</a>
@@ -292,6 +325,7 @@ footer .note{color:#9fb0cc;font-size:13px;margin-top:10px}
   <div class="wrap">
     <a href="#eat" style="--c:var(--orange)"><i></i>Eat &amp; Drink</a>
     <a href="#map-sec" style="--c:var(--blue)"><i></i>Map</a>
+    <a href="#circuits" style="--c:var(--red)"><i></i>Circuits</a>
     <a href="#see" style="--c:var(--green)"><i></i>See &amp; Do</a>
     <a href="#drive" style="--c:var(--hwy)"><i></i>Road trips</a>
     <a href="#fly" style="--c:var(--violet)"><i></i>Fly-aways</a>
@@ -339,21 +373,24 @@ footer .note{color:#9fb0cc;font-size:13px;margin-top:10px}
   </div>
 </section>
 
+<section class="block" id="circuits">
+  <div class="sec-head" style="--c:var(--red)">
+    <div class="sec-badge" aria-hidden="true">🚇</div>
+    <h2>Circuits <span class="hi">घूमने के रूट</span></h2>
+    <p>Ready-made routes that string sights, food and drinks together by area, so you're not stuck in traffic. Tap a stop to see its card, or open the whole route in Google Maps.</p>
+  </div>
+  <div class="toolbar vibe-bar" role="group" aria-label="Filter circuits by vibe">
+    <div class="seg-ctl" id="vibes"></div>
+    <span class="count"><span class="led" id="ccount">00</span> circuits</span>
+  </div>
+  <div class="circuits" id="circuitList"></div>
+</section>
+
 <section class="block" id="see">
   <div class="sec-head" style="--c:var(--green)">
     <div class="sec-badge" aria-hidden="true">🎟</div>
     <h2>See &amp; Do <span class="hi">घूमना-फिरना</span></h2>
-    <p>Four ready-made day routes that string sights and food together, then a ticket for every sight.</p>
-  </div>
-  <div class="plans">
-    <div class="plan" style="--c:var(--red)"><span class="lineno">LINE 1</span><h4>Old Delhi day</h4><div class="when">Tue–Sat · start by 9 am</div>
-      <ol><li>Red Fort (Lal Quila metro)</li><li>Walk to Jama Masjid, climb the minaret</li><li>Lunch at Karim's, Gali Kababian</li><li>Chandni Chowk lanes by e-rickshaw</li><li>Evening: Bangla Sahib + langar</li></ol></div>
-    <div class="plan" style="--c:var(--violet)"><span class="lineno">LINE 2</span><h4>Mughal gardens &amp; qawwali</h4><div class="when">Best on a Thursday</div>
-      <ol><li>Humayun's Tomb in morning light</li><li>Sunder Nursery next door</li><li>Lunch at Nisaba (book ahead)</li><li>Qawwali at Nizamuddin Dargah after sunset</li><li>Dinner in Meharchand Market</li></ol></div>
-    <div class="plan" style="--c:var(--blue)"><span class="lineno">LINE 3</span><h4>Lutyens' loop</h4><div class="when">Any day · India Gate after dark</div>
-      <ol><li>Brunch at Café Lota + Crafts Museum</li><li>NGMA modern art</li><li>Khan Market: books, Big Chill, Perch</li><li>India Gate lit up at night</li></ol></div>
-    <div class="plan" style="--c:var(--magenta)"><span class="lineno">LINE 4</span><h4>South Delhi saunter</h4><div class="when">Not Monday (KNMA, Lotus closed)</div>
-      <ol><li>Qutub Minar early</li><li>Kiran Nadar Museum of Art, Saket</li><li>Lunch at Select Citywalk / DLF Avenue</li><li>Lotus Temple</li><li>Night: Hauz Khas or GK-2 M Block</li></ol></div>
+    <p>A ticket for every sight, with its Google rating and the station to get off at.</p>
   </div>
   <div class="tickets" id="sights"></div>
 </section>
@@ -448,7 +485,10 @@ const PLACES = [
    {zone:"lodhi", area:"Bihar Niwas, Chanakyapuri", addr:"Bihar Niwas, 15, Tikendrajit Marg, Chanakyapuri", ll:[28.58356,77.18765], r:4.2, n:4051, go:"Metro to Durgabai Deshmukh South Campus (Pink) or Lok Kalyan Marg (Yellow), then 10-min auto."},
    {zone:"hkv", area:"Hauz Khas Market", addr:"Third Floor, G-2, Hauz Khas Market", ll:[28.5508,77.20443], r:4.3, n:3038, go:"Metro to Green Park (Yellow), 10-min walk."}]},
  {name:"Firenze Gelateria & Caffè", type:"cafe", cuisine:"Italian gelato", why:"Proper gelato served through a Florence-style window. Fun flavours, small shop.",
-  branches:[{zone:"gk", area:"Defence Colony Market", addr:"39, Ground Floor, Block A, Defence Colony Market", ll:[28.57368,77.23044], r:4.2, n:675, go:"Metro to Lajpat Nagar (Violet/Pink), 10-min auto. 10 min from Khan Market by cab."}]},
+  branches:[
+   {zone:"lodhi", area:"Khan Market", addr:"Khan Market (new outlet, not on Google Maps yet)", ll:[28.6001,77.2268], r:null, n:null, q:"Khan Market, New Delhi", go:"Metro to Khan Market (Violet), 3-min walk."},
+   {zone:"gk", area:"Defence Colony Market", addr:"39, Ground Floor, Block A, Defence Colony Market", ll:[28.57368,77.23044], r:4.2, n:675, go:"Metro to Lajpat Nagar (Violet/Pink), 10-min auto. 10 min from Khan Market by cab."},
+   {zone:"vv", area:"Worldmark 6, Aerocity", addr:"Unit W16A, Ground Floor, Worldmark 6, Aerocity", ll:[28.5497,77.1216], r:4.9, n:15, go:"Metro to Aerocity (Airport Express), 5-min walk. Gelato before your flight."}]},
 
  {name:"Ikk Panjab", type:"food", cuisine:"Pre-partition Punjabi", why:"Grand tribute to undivided Punjab's food. Come hungry.",
   branches:[
@@ -506,7 +546,7 @@ const PLACES = [
    {zone:"saket", area:"Select Citywalk, Saket", addr:"S-25, Second Floor, Select Citywalk", ll:[28.5283,77.21877], r:4.5, n:2227, go:"Metro to Malviya Nagar or Saket (Yellow), 10-min walk/auto."},
    {zone:"vv", area:"DLF Promenade, Vasant Kunj", addr:"Units 311–314, Second Floor, DLF Promenade, Vasant Kunj", ll:[28.54257,77.15628], r:4.3, n:93, go:"No close metro. Cab, or Chhatarpur (Yellow) + 15-min cab."},
    {zone:"vv", area:"Worldmark 3, Aerocity", addr:"Ground & First Floor, Worldmark-3, Aerocity", ll:[28.5512,77.1215], r:4.7, n:237, go:"Metro to Aerocity (Airport Express), 5-min walk. Great pre-flight meal."}]},
- {name:"Pot Pot", type:"food", cuisine:"Restaurant", why:"Host's pick at Select Citywalk.",
+ {name:"Pot Pot", type:"food", cuisine:"Modern Indian", why:"A modern take on traditional Indian food: familiar home-style dishes, reimagined. Right inside Select Citywalk.",
   branches:[{zone:"saket", area:"Select Citywalk, Saket", addr:"Shop S-02, 2nd Floor, Select Citywalk", ll:[28.52841,77.21825], r:4.2, n:385, go:"Metro to Malviya Nagar or Saket (Yellow), 10-min walk/auto."}]},
  {name:"tbsp. (Tablespoon)", type:"food", cuisine:"Pizza · pasta · BBQ", why:"Easy crowd-pleaser in the mall when the group can't decide.",
   branches:[{zone:"saket", area:"Select Citywalk, Saket", addr:"Shop S-12/13, 2nd Floor, Select Citywalk", ll:[28.52845,77.21921], r:4.5, n:844, go:"Metro to Malviya Nagar or Saket (Yellow), 10-min walk/auto."}]},
@@ -521,9 +561,9 @@ const PLACES = [
 ];
 
 const SIGHTS = [
- {name:"Museum of Modern Art", tag:"Art", why:"Delhi's two big modern-art museums. KNMA is private and contemporary; NGMA is the national collection in a Lutyens palace.", list:[
-   {sub:"Kiran Nadar Museum of Art (KNMA), Saket", ll:[28.52857,77.22049], r:4.4, n:1208, go:"Metro to Malviya Nagar (Yellow). Inside DLF South Court mall. Closed Mon.", q:"Kiran Nadar Museum of Art Saket"},
-   {sub:"National Gallery of Modern Art (NGMA), India Gate", ll:[28.6107,77.2342], r:4.5, n:9745, go:"Metro to Khan Market (Violet), 15-min walk or auto. Closed Mon.", q:"National Gallery of Modern Art Delhi"}]},
+ {name:"Museum of Modern Art", tag:"Art", why:"Delhi's two big modern-art museums.", list:[
+   {sub:"Kiran Nadar Museum of Art (KNMA), Saket", short:"KNMA · Saket", why:"Private museum of modern and contemporary Indian art, in a mall next to Select Citywalk. Big rotating shows.", ll:[28.52857,77.22049], r:4.4, n:1208, go:"Metro to Malviya Nagar (Yellow). Inside DLF South Court mall. Closed Mon.", q:"Kiran Nadar Museum of Art Saket"},
+   {sub:"National Gallery of Modern Art (NGMA), India Gate", short:"NGMA · India Gate", why:"The national modern-art collection (Amrita Sher-Gil, Tagore, Raza) in Jaipur House, a Lutyens palace by India Gate.", ll:[28.6107,77.2342], r:4.5, n:9745, go:"Metro to Khan Market (Violet), 15-min walk or auto. Closed Mon.", q:"National Gallery of Modern Art Delhi"}]},
  {name:"Sunder Nursery", tag:"Park & café", why:"Restored Mughal garden with tombs, lawns and lotus ponds. Picnic, then lunch at Nisaba next door.", list:[{sub:"Nizamuddin, opp. Humayun's Tomb", ll:[28.59565,77.24517], r:4.6, n:22766, go:"Metro to JLN Stadium (Violet), 5-min auto. Small entry fee.", q:"Sunder Nursery"}]},
  {name:"Nizamuddin Dargah · qawwali night", tag:"Music & faith", why:"Sufi shrine where qawwali is sung after the evening prayer, most famously on Thursdays. Walk in through the lanes and sit on the marble floor.", list:[{sub:"Hazrat Nizamuddin Basti", ll:[28.5913,77.2422], r:4.6, n:27643, go:"Metro to JLN Stadium (Violet), auto to Nizamuddin Basti, then walk the lane. Shoes off, head covered.", q:"Dargah Nizamuddin Aulia"}]},
  {name:"Humayun's Tomb", tag:"Mughal", why:"The garden tomb that inspired the Taj. Best in golden-hour light.", list:[{sub:"Mathura Road, Nizamuddin", ll:[28.5933,77.2507], r:4.5, n:53207, go:"Metro to JLN Stadium (Violet) or Hazrat Nizamuddin (Pink), 5-min auto.", q:"Humayun's Tomb"}]},
@@ -568,6 +608,89 @@ const FLIGHTS = [
 
 
 
+const CIRCUITS = [
+ {name:"Old Delhi classic", c:"#d7263d", vibes:["heritage","food"], when:"Tue–Sat · start by 9 am", dur:"Full day", stops:[
+   {t:"Shah Jahan's fort; get there early", ref:"Red Fort"},
+   {t:"Climb the south minaret for the view", ref:"Jama Masjid"},
+   {t:"Lunch: mutton burra and nihari", ref:"Karim's"},
+   {t:"By e-rickshaw: Khari Baoli spice market, Paranthe Wali Gali", ref:"Chandni Chowk"},
+   {t:"Dusk at the sarovar, then langar", ref:"Gurudwara Bangla Sahib"}]},
+ {name:"Mughal gardens & qawwali", c:"#7b2d8e", vibes:["heritage","music","food"], when:"Thursday is best", dur:"Morning → night", stops:[
+   {t:"In soft morning light", ref:"Humayun's Tomb"},
+   {t:"Stroll the restored gardens", ref:"Sunder Nursery"},
+   {t:"Lunch upstairs in the tomb museum (book)", ref:"Nisaba"},
+   {t:"Sufi qawwali after the evening prayer", ref:"Nizamuddin Dargah · qawwali night"},
+   {t:"Tacos and mezcal in Meharchand Market", ref:"Garnita's"}]},
+ {name:"Lutyens' loop", c:"#1f5fbf", vibes:["heritage","art"], when:"Any day except Monday", dur:"Full day", stops:[
+   {t:"Brunch in the Crafts Museum courtyard", ref:"Café Lota"},
+   {t:"Purana Qila, the Old Fort", q:"Purana Qila, New Delhi"},
+   {t:"Amrita Sher-Gil and Tagore in a Lutyens palace", ref:"Museum of Modern Art", v:1},
+   {t:"Khan Market: bookshops, then cake", ref:"The Big Chill"},
+   {t:"Lit up after dark, ice-cream carts on the lawns", ref:"India Gate"}]},
+ {name:"Mehrauli ruins walk", c:"#1f9a4c", vibes:["heritage","nature","art"], when:"Mornings, Oct–Mar", dur:"Half day+", stops:[
+   {t:"As the gates open", ref:"Qutub Minar"},
+   {t:"Mehrauli Archaeological Park: Jamali Kamali, Rajon ki Baoli stepwell", q:"Mehrauli Archaeological Park, New Delhi"},
+   {t:"Khow suey and tea-leaf salad", ref:"Burma Burma", v:0},
+   {t:"Contemporary art, next door", ref:"Museum of Modern Art", v:0}]},
+ {name:"Lodhi art & gardens", c:"#c2187d", vibes:["art","nature","food"], when:"Any morning", dur:"Half day", stops:[
+   {t:"Morning walk among 15th-century tombs", q:"Lodhi Garden, New Delhi"},
+   {t:"Lodhi Art District: street murals on the colony walls", q:"Lodhi Art District, New Delhi"},
+   {t:"South Indian lunch in Meharchand Market", ref:"Café Athyeka"},
+   {t:"Coffee or wine in Khan Market", ref:"Perch Wine & Coffee Bar", v:0}]},
+ {name:"CP: stepwell to sundowner", c:"#f6b800", vibes:["heritage","food","night","shopping"], when:"Any day", dur:"Afternoon → night", stops:[
+   {t:"Agrasen ki Baoli, the 14th-century stepwell", q:"Agrasen ki Baoli, New Delhi"},
+   {t:"Jantar Mantar, the open-air observatory", q:"Jantar Mantar, New Delhi"},
+   {t:"Janpath market for jholas and junk jewellery", q:"Janpath Market, New Delhi"},
+   {t:"Design-your-own hot chocolate", ref:"Hashery", v:0},
+   {t:"Undivided-Punjab dinner", ref:"Ikk Panjab", v:1},
+   {t:"Party on at the Colonnade", ref:"Social", v:1}]},
+ {name:"Hauz Khas sunset", c:"#e8731a", vibes:["heritage","night","music"], when:"Late afternoon", dur:"Evening", stops:[
+   {t:"Deer Park walk", q:"Deer Park, Hauz Khas, New Delhi"},
+   {t:"Hauz Khas Fort and lake at sunset", q:"Hauz Khas Fort, New Delhi"},
+   {t:"Coffee turns into cocktails", ref:"The Drop"},
+   {t:"A New York slice to soak it up", ref:"NYNY"},
+   {t:"Live jazz set (book a table)", ref:"The Piano Man", v:0}]},
+ {name:"Little Tibet morning", c:"#ec6fa0", vibes:["food","faith"], when:"Start by 8 am", dur:"Half day", stops:[
+   {t:"Pancakes and coffee", ref:"AMA Café"},
+   {t:"Monastery, prayer wheels, laphing and momos in the lanes", ref:"Majnu ka Tilla"},
+   {t:"Rooftop Pan-Asian in leafy Civil Lines", ref:"BOA Village"}]},
+ {name:"GK night out", c:"#c2187d", vibes:["night","food"], when:"Thu–Sat nights", dur:"Night", stops:[
+   {t:"Sundowner in a mountain-cabin café", ref:"Music & Mountains"},
+   {t:"Smash burgers and a beer", ref:"Perilicious", v:0},
+   {t:"Find the speakeasy behind the record shop", ref:"Somewhere Nowhere"},
+   {t:"Late hot chocolate round the corner", ref:"Hashery", v:1}]},
+ {name:"Bazaar trail", c:"#e8731a", vibes:["shopping","food"], when:"Not Monday", dur:"Full day", stops:[
+   {t:"Ethnic wear, juttis and fabric", ref:"Lajpat Nagar"},
+   {t:"Dilli Haat: crafts from every state, plus state food stalls", q:"Dilli Haat INA, New Delhi"},
+   {t:"Sarojini Nagar for export-surplus bargains", q:"Sarojini Nagar Market, New Delhi"},
+   {t:"Khan Market books, then gelato", ref:"Firenze Gelateria & Caffè", v:0}]},
+ {name:"Temples & lights", c:"#f6b800", vibes:["faith","heritage"], when:"Not Monday", dur:"Full day", stops:[
+   {t:"Morning prayers and kada prasad", ref:"Gurudwara Bangla Sahib"},
+   {t:"Silence inside the lotus", ref:"Lotus Temple"},
+   {t:"ISKCON on Hare Krishna Hill", q:"ISKCON Temple, East of Kailash, New Delhi"},
+   {t:"Akshardham, staying for the evening water show", q:"Swaminarayan Akshardham, New Delhi"}]},
+ {name:"Rainy or smoggy day", c:"#1f5fbf", vibes:["art","food"], when:"Indoors, any day but Monday", dur:"Full day", stops:[
+   {t:"National Museum: Harappa to the Mughals", q:"National Museum, New Delhi"},
+   {t:"India's modern masters", ref:"Museum of Modern Art", v:1},
+   {t:"Crafts Museum, then lunch", ref:"Café Lota"},
+   {t:"Dim sum in Khan Market", ref:"Yum Yum Cha"}]},
+ {name:"Himalayan food crawl", c:"#1f9a4c", vibes:["food","heritage","night"], when:"Evening", dur:"Evening", stops:[
+   {t:"Safdarjung Tomb at golden hour", q:"Safdarjung Tomb, New Delhi"},
+   {t:"Nepali thali and tongba in Humayunpur", ref:"Lha Kitchen"},
+   {t:"A bowl of ramen two lanes away", ref:"Oichii – The Ramen Bar"},
+   {t:"Drinks by the lake", ref:"Social", v:0}]},
+ {name:"Spring gardens (Feb–Mar)", c:"#ec6fa0", vibes:["nature","heritage"], when:"Seasonal: Amrit Udyan opens in spring; book a free slot online", dur:"Half day", stops:[
+   {t:"Amrit Udyan, the Rashtrapati Bhavan gardens", q:"Amrit Udyan, Rashtrapati Bhavan, New Delhi"},
+   {t:"Walk down Kartavya Path", ref:"India Gate"},
+   {t:"Langar lunch", ref:"Gurudwara Bangla Sahib"},
+   {t:"Hot chocolate in CP", ref:"Hashery", v:0}]},
+ {name:"Pre-flight Aerocity", c:"#e8731a", vibes:["food"], when:"Before an evening flight", dur:"2–3 hours", stops:[
+   {t:"Last good meal in Delhi", ref:"Burma Burma", v:2},
+   {t:"Gelato for the road", ref:"Firenze Gelateria & Caffè", v:2},
+   {t:"Airport Express to T3, 10 minutes", q:"Aerocity Metro Station, New Delhi"}]}
+];
+const VIBES = {all:"All", heritage:"🏛 Heritage", food:"🍽 Food", night:"🌙 Night", art:"🎨 Art", music:"🎶 Music", shopping:"🛍 Shopping", faith:"🕊 Faith", nature:"🌿 Nature"};
+
 /* ============ HELPERS ============ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -577,16 +700,17 @@ const zoneOf = id => ZONES.find(z=>z.id===id);
 const fmtN = n => n==null ? "" : n.toLocaleString("en-IN");
 const mapsSearch = q => "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 const mapsDir = q => "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination="+encodeURIComponent(q);
-const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
-// "(Yellow/Blue)" -> coloured line dots
+const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
 const metroify = t => esc(t).replace(/\(([A-Za-z /]+)\)/g,(m,inner)=>{
   const parts=inner.split("/").map(s=>s.trim());
   if (!parts.every(p=>LINES[p])) return m;
   return parts.map(p=>`<span class="ln" style="background:${LINES[p]}" title="${p} line"></span>`).join("")+` <span style="color:var(--muted);font-size:12px">${parts.join("/")}</span>`;
 });
 
-const BR = [];
-PLACES.forEach((p,pi)=>p.branches.forEach((b,bi)=>BR.push({...b, place:p, pi, bi, id: slug(p.name)+"-"+slug(b.area)})));
+PLACES.forEach(p=>{ p.id="p-"+slug(p.name); p.best=Math.max(...p.branches.map(b=>b.r||0)); p.branches.forEach((b,i)=>{ b.i=i; b.q=b.q||(p.name+", "+b.addr+", New Delhi"); }); });
+SIGHTS.forEach(s=>{ s.id="sight-"+slug(s.name); });
+const placeBy = n => PLACES.find(p=>p.name===n);
+const sightBy = n => SIGHTS.find(s=>s.name===n);
 $("#stat-eat").textContent = PLACES.length;
 
 /* line diagram */
@@ -599,93 +723,139 @@ $("#stat-eat").textContent = PLACES.length;
   tr.insertAdjacentHTML("beforeend",h);
 })();
 
-/* ticker */
+/* ticker: one line per place */
 (function(){
-  const picks=[...BR].sort((a,b)=>b.r-a.r).filter((b,i,arr)=>arr.findIndex(x=>x.place===b.place)===i).slice(0,14);
-  const txt=picks.map(b=>`${b.place.name} (${b.place.cuisine.split(" ·")[0].split(" (")[0]}) ★${b.r.toFixed(1)} · ${zoneOf(b.zone).short}`).join("   ◆   ");
+  const picks=[...PLACES].sort((a,b)=>b.best-a.best).slice(0,14);
+  const txt=picks.map(p=>{ const b=p.branches.find(x=>x.r===p.best); return `${p.name} (${p.cuisine.split(" ·")[0].split(" (")[0]}) ★${p.best.toFixed(1)} · ${zoneOf(b.zone).short}`; }).join("   ◆   ");
   $("#tickerRun").textContent=txt+"   ◆   Platform 1: Mind the gap   ◆   ";
 })();
 
-/* favourites */
-const FKEY="dilli-sorted-favs";
+/* favourites (per place) */
+const FKEY="dilli-sorted-favs-v2";
 let favs=new Set(JSON.parse(localStorage.getItem(FKEY)||"[]"));
 const saveFavs=()=>{ localStorage.setItem(FKEY,JSON.stringify([...favs])); updateBar(); };
 function updateBar(){ $("#mylistText").textContent="♥ "+favs.size+" saved"; $("#mylistBar").classList.toggle("show",favs.size>0&&!state.fav); }
 
-const state={type:"all",q:"",sort:"area",fav:false};
-function matches(b){
-  if (state.type!=="all" && b.place.type!==state.type) return false;
-  if (state.fav && !favs.has(b.id)) return false;
-  if (state.q){
-    const hay=[b.place.name,b.place.cuisine,b.place.why,b.area,b.addr,zoneOf(b.zone).name].join(" ").toLowerCase();
-    if (!state.q.split(/\s+/).every(w=>hay.includes(w))) return false;
-  }
+const state={type:"all",q:"",sort:"area",fav:false,vibe:"all"};
+const sel={};   // chosen branch per place / venue per sight
+
+const branchText=(p,b)=>[p.name,p.cuisine,p.why,b.area,b.addr,zoneOf(b.zone).name].join(" ").toLowerCase();
+const words=()=>state.q.split(/\s+/).filter(Boolean);
+function matches(p){
+  if (state.type!=="all" && p.type!==state.type) return false;
+  if (state.fav && !favs.has(p.id)) return false;
+  if (state.q) return p.branches.some(b=>words().every(w=>branchText(p,b).includes(w)));
   return true;
 }
+function shownBranch(p){
+  if (sel[p.id]!=null) return p.branches[sel[p.id]];
+  if (state.q){ const m=p.branches.find(b=>words().every(w=>branchText(p,b).includes(w))); if (m) return m; }
+  return p.branches[0];
+}
 
-function card(b){
-  const p=b.place, z=zoneOf(b.zone), t=TYPE[p.type], q=p.name+", "+b.addr+", New Delhi";
-  const others=p.branches.length>1 ? p.branches.map((o,i)=> i===b.bi?"":
-    `<button data-jump="${esc(slug(p.name)+"-"+slug(o.area))}" style="--bc:${zoneOf(o.zone).hex}" title="Go to this branch">${esc(o.area)}</button>`).join("") : "";
-  const fav=favs.has(b.id);
-  return `<article class="card" id="${esc(b.id)}" style="--c:${z.hex}">
+function lcd(r,n,q){
+  return r ? `<a class="lcd" href="${mapsSearch(q)}" target="_blank" rel="noopener" aria-label="Google rating ${r} from ${fmtN(n)} reviews"><span class="led">★${r.toFixed(1)}</span><small>${fmtN(n)} GOOGLE</small></a>`
+           : `<a class="lcd" href="${mapsSearch(q)}" target="_blank" rel="noopener" aria-label="Not rated on Google yet"><span class="led">NEW</span><small>NOT ON GOOGLE YET</small></a>`;
+}
+
+function card(p){
+  const b=shownBranch(p), z=zoneOf(b.zone), t=TYPE[p.type], fav=favs.has(p.id);
+  const pills = p.branches.length>1 ? `<div class="br-pills" role="tablist" aria-label="${p.branches.length} branches">
+      <span class="br-lbl">${p.branches.length} branches:</span>
+      ${p.branches.map(o=>`<button role="tab" aria-selected="${o===b}" data-branch="${p.id}|${o.i}" style="--bc:${zoneOf(o.zone).hex}">${esc(o.area)}</button>`).join("")}</div>` : "";
+  return `<article class="card" id="${p.id}" style="--c:${z.hex}">
     <div class="card-top">
       <div><h4>${esc(p.name)}</h4><div class="cuisine">${esc(p.cuisine)}</div></div>
-      <a class="lcd" href="${mapsSearch(q)}" target="_blank" rel="noopener" title="${fmtN(b.n)} Google reviews. Opens Google Maps" aria-label="Google rating ${b.r} from ${fmtN(b.n)} reviews"><span class="led">★${b.r.toFixed(1)}</span><small>${fmtN(b.n)} GOOGLE</small></a>
+      ${lcd(b.r,b.n,b.q)}
     </div>
     <div class="card-body">
+      ${pills}
       <div class="tags"><span class="tag">${t.ico} ${t.label}</span><span class="tag area">📍 ${esc(b.area)}</span></div>
       <p class="why">${esc(p.why)}</p>
       <div class="ride"><span class="m">M</span><span>${metroify(b.go)}</span></div>
       <div class="addr">${esc(b.addr)}</div>
-      ${others?`<div class="branches">Also at: ${others}</div>`:""}
     </div>
     <div class="card-foot">
-      <a href="${mapsDir(q)}" target="_blank" rel="noopener">🧭 Directions</a>
-      <button data-pin="${esc(b.id)}">📍 On map</button>
-      <button class="fav" data-fav="${esc(b.id)}" aria-pressed="${fav}" aria-label="Save ${esc(p.name)}, ${esc(b.area)} to my list">${fav?"♥ Saved":"♡ Save"}</button>
+      <a href="${mapsDir(b.q)}" target="_blank" rel="noopener">🧭 Directions</a>
+      <button data-pin="${p.id}|${b.i}">📍 On map</button>
+      <button class="fav" data-fav="${p.id}" aria-pressed="${fav}" aria-label="Save ${esc(p.name)} to my list">${fav?"♥ Saved":"♡ Save"}</button>
     </div>
   </article>`;
 }
 
 function render(){
-  const list=BR.filter(matches);
+  const list=PLACES.filter(matches);
   $("#count").textContent=String(list.length).padStart(2,"0");
   const out=$("#zones");
   if (!list.length){ out.innerHTML=`<div class="empty">No train on this line. ${state.fav?"Tap ♡ Save on a card to build your list.":"Try another word or filter."}</div>`; updateMap(); return; }
   if (state.sort==="rating"){
-    out.innerHTML=`<div class="grid">${[...list].sort((a,b)=>b.r-a.r||b.n-a.n).map(card).join("")}</div>`;
+    out.innerHTML=`<div class="grid">${[...list].sort((a,b)=>b.best-a.best).map(card).join("")}</div>`;
   } else {
+    // a place sits at its home station (first branch), or at the branch a search matched
+    const home=p=>{ if (state.q){ const m=p.branches.find(b=>words().every(w=>branchText(p,b).includes(w))); if (m) return m.zone; } return p.branches[0].zone; };
     out.innerHTML=ZONES.map(z=>{
-      const items=list.filter(b=>b.zone===z.id); if(!items.length) return "";
+      const items=list.filter(p=>home(p)===z.id); if(!items.length) return "";
       return `<div class="zone" id="zone-${z.id}" style="--c:${z.hex}"><span class="dot"></span>
         <div class="signboard"><span class="code">${z.code}</span><h3>${esc(z.name)}</h3><span class="hi">${esc(z.hi)}</span>
-        <div class="meta">${esc(z.blurb)} <b>Get off at:</b> ${esc(z.metro)} · <b>${items.length}</b> ${items.length===1?"stop":"stops"}</div></div>
+        <div class="meta">${esc(z.blurb)} <b>Get off at:</b> ${esc(z.metro)}</div></div>
         <div class="grid">${items.map(card).join("")}</div></div>`;
     }).join("");
   }
   updateMap();
 }
+function rerenderCard(p){ const el=document.getElementById(p.id); if (el) el.outerHTML=card(p); }
 
+/* sights: one ticket each; multi-venue sights get a switcher */
 function ticket(s){
-  return s.list.map(l=>{
-    const id="sight-"+slug(l.sub);
-    return `<article class="ticket" id="${id}">
-      <div class="t-main">
-        <span class="kind">${esc(s.tag)}</span>
-        <h4>${esc(s.name)}</h4>
-        <span class="sub">📍 ${esc(l.sub)}</span>
-        <p>${esc(s.why)}</p>
-        <div class="ride"><span class="m">M</span><span>${metroify(l.go)}</span></div>
-        <div class="t-links"><a href="${mapsDir(l.q+", Delhi")}" target="_blank" rel="noopener">🧭 Directions</a><button data-pin="${id}">📍 On map</button></div>
-      </div>
-      <a class="t-stub" href="${mapsSearch(l.q)}" target="_blank" rel="noopener" style="text-decoration:none" aria-label="${l.r?`Google rating ${l.r}`:"Open in Google Maps"}">
-        ${l.r?`<span class="score">★${l.r.toFixed(1)}</span><small>${fmtN(l.n)}<br>Google</small>`:`<span class="score" style="font-size:18px">Maps ↗</span>`}
-        <span class="adm">ADMIT ONE</span>
-      </a>
-    </article>`;}).join("");
+  const l=s.list[sel[s.id]||0];
+  const pills = s.list.length>1 ? `<div class="br-pills"><span class="br-lbl">${s.list.length} venues:</span>${s.list.map((o,i)=>`<button aria-selected="${o===l}" data-venue="${s.id}|${i}" style="--bc:var(--hwy)">${esc(o.short||o.sub)}</button>`).join("")}</div>` : "";
+  return `<article class="ticket" id="${s.id}">
+    <div class="t-main">
+      <span class="kind">${esc(s.tag)}</span>
+      <h4>${esc(s.name)}</h4>
+      ${pills}
+      <span class="sub">📍 ${esc(l.sub)}</span>
+      <p>${esc(l.why||s.why)}</p>
+      <div class="ride"><span class="m">M</span><span>${metroify(l.go)}</span></div>
+      <div class="t-links"><a href="${mapsDir(l.q+", Delhi")}" target="_blank" rel="noopener">🧭 Directions</a><button data-pin="${s.id}|${sel[s.id]||0}">📍 On map</button></div>
+    </div>
+    <a class="t-stub" href="${mapsSearch(l.q)}" target="_blank" rel="noopener" style="text-decoration:none" aria-label="${l.r?`Google rating ${l.r}`:"Open in Google Maps"}">
+      ${l.r?`<span class="score">★${l.r.toFixed(1)}</span><small>${fmtN(l.n)}<br>Google</small>`:`<span class="score" style="font-size:18px">Maps ↗</span>`}
+      <span class="adm">ADMIT ONE</span>
+    </a>
+  </article>`;
 }
-$("#sights").innerHTML=SIGHTS.map(ticket).join("");
+const renderSights=()=>{ $("#sights").innerHTML=SIGHTS.map(ticket).join(""); };
+renderSights();
+
+/* circuits */
+function stopInfo(s){
+  const p=s.ref&&placeBy(s.ref), si=s.ref&&sightBy(s.ref);
+  if (p){ const b=p.branches[s.v||0]; return {label:p.name+(p.branches.length>1?` · ${b.area}`:""), q:b.q, jump:`${p.id}|${b.i}`, r:b.r}; }
+  if (si){ const l=si.list[s.v||0]; return {label:si.name+(si.list.length>1?` · ${l.short||l.sub}`:""), q:l.q+", Delhi", jump:`${si.id}|${s.v||0}`, r:l.r}; }
+  return {label:null, q:s.q};
+}
+function circuitCard(c,i){
+  const stops=c.stops.map(s=>({...s,...stopInfo(s)}));
+  const qs=stops.map(s=>s.q);
+  const route="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(qs[0])+"&destination="+encodeURIComponent(qs[qs.length-1])+(qs.length>2?"&waypoints="+encodeURIComponent(qs.slice(1,-1).join("|")):"");
+  return `<article class="circuit" style="--c:${c.c}">
+    <div class="c-head"><span class="lineno">LINE ${i+1}</span><span class="c-dur">⏱ ${esc(c.dur)}</span></div>
+    <h4>${esc(c.name)}</h4>
+    <div class="c-when">${esc(c.when)}</div>
+    <div class="c-vibes">${c.vibes.map(v=>`<span>${VIBES[v]}</span>`).join("")}</div>
+    <ol>${stops.map(s=>`<li>${s.jump?`<button class="stop" data-jump="${s.jump}"><b>${esc(s.label)}</b>${s.r?` <span class="mini">★${s.r.toFixed(1)}</span>`:""}<span>${esc(s.t)}</span></button>`
+                                         :`<a class="stop ext" href="${mapsSearch(s.q)}" target="_blank" rel="noopener"><b>${esc(s.t)}</b><span>Not in the guide · open in Maps ↗</span></a>`}</li>`).join("")}</ol>
+    <a class="c-route" href="${route}" target="_blank" rel="noopener">🧭 Whole route in Google Maps ↗</a>
+  </article>`;
+}
+function renderCircuits(){
+  const list=CIRCUITS.map((c,i)=>[c,i]).filter(([c])=>state.vibe==="all"||c.vibes.includes(state.vibe));
+  $("#ccount").textContent=String(list.length).padStart(2,"0");
+  $("#circuitList").innerHTML=list.map(([c,i])=>circuitCard(c,i)).join("");
+}
+$("#vibes").innerHTML=Object.entries(VIBES).filter(([k])=>k==="all"||CIRCUITS.some(c=>c.vibes.includes(k))).map(([k,v])=>`<button data-vibe="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
+renderCircuits();
 
 const HINDI={Agra:"आगरा",Jaipur:"जयपुर",Dehradun:"देहरादून",Kasauli:"कसौली",McLeodganj:"मैक्लोडगंज"};
 const NH={Agra:"YAMUNA EXPWY",Jaipur:"NH 48",Dehradun:"DEL–DDN EXPWY",Kasauli:"NH 44",McLeodganj:"NH 44 · NH 503"};
@@ -715,7 +885,7 @@ $("#flights").innerHTML=FLIGHTS.map((t,i)=>{ const a=AIR[t.name]; return `<artic
   <div class="pass-stub"><span class="barcode" aria-hidden="true"></span><a href="https://www.google.com/travel/flights?q=${encodeURIComponent("flights from Delhi to "+a[2])}" target="_blank" rel="noopener">Check fares ↗</a></div>
 </article>`;}).join("");
 
-/* map */
+/* map: every branch still gets a pin */
 let map,layer,markers={};
 const pinIcon=(hex,ico)=>L.divIcon({className:"",html:`<div class="pin" style="--c:${hex}">${ico}</div>`,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]});
 $("#legend").innerHTML=ZONES.map(z=>`<span><i style="--c:${z.hex}"></i>${esc(z.short)}</span>`).join("")+`<span><i style="--c:#0d2240"></i>Sights</span><span>🍽 meal · ☕ café · 🍸 bar · 🎟 sight</span>`;
@@ -728,41 +898,50 @@ function initMap(){
 function updateMap(){
   if (!map) return;
   layer.clearLayers(); markers={};
-  BR.filter(matches).forEach(b=>{
-    const p=b.place, z=zoneOf(b.zone);
-    markers[b.id]=L.marker(b.ll,{icon:pinIcon(z.hex,TYPE[p.type].ico),title:p.name}).bindPopup(
-      `<b>${esc(p.name)}</b><br>${esc(p.cuisine)}<br>★ ${b.r.toFixed(1)} · ${esc(b.area)}<br><a class="pop-link" href="#${esc(b.id)}" data-jump="${esc(b.id)}">See card ↓</a> · <a class="pop-link" href="${mapsDir(p.name+", "+b.addr+", New Delhi")}" target="_blank" rel="noopener">Directions ↗</a>`).addTo(layer);
-  });
-  if (!state.fav && state.type==="all" && !state.q) SIGHTS.forEach(s=>s.list.forEach(l=>{
-    const id="sight-"+slug(l.sub);
-    markers[id]=L.marker(l.ll,{icon:pinIcon("#0d2240","🎟"),title:s.name}).bindPopup(`<b>${esc(s.name)}</b><br>${esc(l.sub)}${l.r?`<br>★ ${l.r.toFixed(1)}`:""}<br><a class="pop-link" href="#${id}" data-jump="${id}">See ticket ↓</a>`).addTo(layer);
+  PLACES.filter(matches).forEach(p=>p.branches.forEach(b=>{
+    const z=zoneOf(b.zone);
+    markers[p.id+"|"+b.i]=L.marker(b.ll,{icon:pinIcon(z.hex,TYPE[p.type].ico),title:p.name}).bindPopup(
+      `<b>${esc(p.name)}</b><br>${esc(p.cuisine)}<br>${b.r?"★ "+b.r.toFixed(1)+" · ":""}${esc(b.area)}<br><a class="pop-link" href="#${p.id}" data-jump="${p.id}|${b.i}">See card ↓</a> · <a class="pop-link" href="${mapsDir(b.q)}" target="_blank" rel="noopener">Directions ↗</a>`).addTo(layer);
+  }));
+  if (!state.fav && state.type==="all" && !state.q) SIGHTS.forEach(s=>s.list.forEach((l,i)=>{
+    markers[s.id+"|"+i]=L.marker(l.ll,{icon:pinIcon("#0d2240","🎟"),title:s.name}).bindPopup(`<b>${esc(s.name)}</b><br>${esc(l.sub)}${l.r?`<br>★ ${l.r.toFixed(1)}`:""}<br><a class="pop-link" href="#${s.id}" data-jump="${s.id}|${i}">See ticket ↓</a>`).addTo(layer);
   }));
 }
 function resetFilters(){ state.type="all"; state.q=""; state.fav=false; $("#q").value=""; syncChips(); render(); }
-function showOnMap(id){
-  if (!markers[id]) resetFilters();
-  document.getElementById("map-sec").scrollIntoView({behavior:"smooth"});
-  setTimeout(()=>{ const mk=markers[id]; if(mk){ map.setView(mk.getLatLng(),15); mk.openPopup(); } },450);
+function choose(id,i){
+  const p=PLACES.find(x=>x.id===id); if (p){ sel[id]=+i; return p; }
+  const s=SIGHTS.find(x=>x.id===id); if (s){ sel[id]=+i; renderSights(); }
+  return null;
 }
-function jumpTo(id){
-  let el=document.getElementById(id);
-  if (!el){ resetFilters(); el=document.getElementById(id); }
-  if (!el) return;
+function showOnMap(key){
+  const [id,i]=key.split("|");
+  if (!markers[key]) resetFilters();
+  document.getElementById("map-sec").scrollIntoView({behavior:"smooth"});
+  setTimeout(()=>{ const mk=markers[key]; if(mk){ map.setView(mk.getLatLng(),15); mk.openPopup(); } },450);
+}
+function jumpTo(key){
+  const [id,i]=key.split("|");
+  const p=choose(id,i||0);
+  if (p){ if (!matches(p)) resetFilters(); else render(); }
+  const el=document.getElementById(id); if (!el) return;
   el.scrollIntoView({behavior:"smooth",block:"center"});
   el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
 }
 
 function syncChips(){
-  document.querySelectorAll(".seg-ctl button").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.type===state.type)));
+  document.querySelectorAll("#eat .seg-ctl button").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.type===state.type)));
   $("#favOnly").setAttribute("aria-pressed",String(state.fav)); updateBar();
 }
-document.querySelectorAll(".seg-ctl button").forEach(c=>c.addEventListener("click",()=>{ state.type=c.dataset.type; syncChips(); render(); }));
+document.querySelectorAll("#eat .seg-ctl button").forEach(c=>c.addEventListener("click",()=>{ state.type=c.dataset.type; syncChips(); render(); }));
 $("#favOnly").addEventListener("click",()=>{ state.fav=!state.fav; syncChips(); render(); });
 $("#mylistShow").addEventListener("click",()=>{ state.fav=true; syncChips(); render(); document.getElementById("eat").scrollIntoView({behavior:"smooth"}); });
-let qt; $("#q").addEventListener("input",e=>{ clearTimeout(qt); qt=setTimeout(()=>{ state.q=e.target.value.trim().toLowerCase(); render(); },120); });
+let qt; $("#q").addEventListener("input",e=>{ clearTimeout(qt); qt=setTimeout(()=>{ state.q=e.target.value.trim().toLowerCase(); Object.keys(sel).forEach(k=>{ if(k.startsWith("p-")) delete sel[k]; }); render(); },120); });
 $("#sort").addEventListener("change",e=>{ state.sort=e.target.value; render(); });
 document.addEventListener("click",e=>{
-  const s=e.target.closest(".stn"); if (s && !document.getElementById("zone-"+s.dataset.zone)){ e.preventDefault(); state.sort="area"; $("#sort").value="area"; resetFilters(); document.getElementById("zone-"+s.dataset.zone).scrollIntoView({behavior:"smooth"}); return; }
+  const s=e.target.closest(".stn"); if (s && !document.getElementById("zone-"+s.dataset.zone)){ e.preventDefault(); state.sort="area"; $("#sort").value="area"; resetFilters(); document.getElementById("zone-"+s.dataset.zone)?.scrollIntoView({behavior:"smooth"}); return; }
+  const v=e.target.closest("[data-vibe]"); if (v){ state.vibe=v.dataset.vibe; document.querySelectorAll("[data-vibe]").forEach(x=>x.setAttribute("aria-pressed",String(x===v))); renderCircuits(); return; }
+  const br=e.target.closest("[data-branch]"); if (br){ const [id,i]=br.dataset.branch.split("|"); const p=choose(id,i); rerenderCard(p); updateMap(); return; }
+  const ve=e.target.closest("[data-venue]"); if (ve){ const [id,i]=ve.dataset.venue.split("|"); choose(id,i); return; }
   const j=e.target.closest("[data-jump]"); if (j){ e.preventDefault(); jumpTo(j.dataset.jump); return; }
   const p=e.target.closest("[data-pin]"); if (p){ showOnMap(p.dataset.pin); return; }
   const f=e.target.closest("[data-fav]"); if (f){
@@ -774,7 +953,7 @@ document.addEventListener("click",e=>{
 
 const navLinks=[...document.querySelectorAll("nav.tabs a")];
 const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id)); }),{rootMargin:"-45% 0px -50% 0px"});
-["eat","map-sec","see","drive","fly","tips"].forEach(id=>io.observe(document.getElementById(id)));
+["eat","map-sec","circuits","see","drive","fly","tips"].forEach(id=>io.observe(document.getElementById(id)));
 
 render(); syncChips(); initMap();
 </script>
