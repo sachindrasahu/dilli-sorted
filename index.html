@@ -512,6 +512,8 @@ const PLACES = [
   branches:[{zone:"old", area:"Jama Masjid", addr:"16, Gali Kababian, Jama Masjid", ll:[28.6497,77.2337], r:3.7, n:21701, go:"Metro to Jama Masjid (Violet), 5-min walk via Gate 1 lanes."}]},
  {name:"BOA Village", type:"food", cuisine:"Pan-Asian (Japanese, Korean, Thai)", why:"Three floors and a rooftop in leafy Civil Lines. Good for a big group dinner.",
   branches:[{zone:"old", area:"Civil Lines", addr:"13, Alipur Road, Civil Lines", ll:[28.67673,77.22525], r:4.2, n:4417, go:"Metro to Civil Lines (Yellow), 5-min walk."}]},
+ {name:"Eleven Course", type:"food", cuisine:"Multi-cuisine · rooftop", why:"North Delhi rooftop for big mixed groups: dal makhni to sushi on one menu. Reviewers call it pure veg. Open till 1 am.",
+  branches:[{zone:"old", area:"Mall Road, Timarpur", addr:"3rd floor, 21/31, Mall Road, Banarsi Das Estate, Timarpur", ll:[28.69506,77.21613], r:4.3, n:181, go:"Metro to Vidhan Sabha or GTB Nagar (Yellow), then 5-min e-rickshaw."}]},
  {name:"AMA Café", type:"cafe", cuisine:"Breakfast · pancakes · Tibetan", why:"The breakfast spot in Majnu ka Tilla's Tibetan colony. Pancakes, coffee, bakes. Opens early, fills fast.",
   branches:[{zone:"old", area:"Majnu ka Tilla", addr:"House 6, 1st Floor, New Aruna Colony, Majnu ka Tilla", ll:[28.7026,77.22838], r:4.5, n:30964, go:"Metro to Vidhan Sabha (Yellow), then 5-min e-rickshaw."}]},
 
@@ -587,6 +589,8 @@ const DRIVES = [
   hi:["Mussoorie's Mall Road and Landour, 1 h up the hill","Robber's Cave and Rajpur Road cafés","Rishikesh is an hour away"], how:"Delhi–Dehradun Expressway via Saharanpur. Weekend trip."},
  {name:"Kasauli", emoji:"⛰️", vibe:"Quiet colonial hill town", dist:"290 km", time:"5.5–6 h", season:"Mar–Jun, Sep–Dec", alt:"Kalka Shatabdi to Kalka, then 1.5 h by cab",
   hi:["Monkey Point and Sunset Point walks","Old churches and Mall Road","Day trip to Shimla on the toy train from Kalka"], how:"NH-44 via Ambala and Chandigarh, then Parwanoo hills."},
+ {name:"Amritsar", emoji:"🪯", vibe:"Golden Temple & the best kulchas", dist:"450 km", time:"7.5–9 h", season:"Oct–Mar", alt:"Vande Bharat ~5.5 h / Shatabdi ~6 h, or fly ~1 h 15 m",
+  hi:["Golden Temple twice: late at night and at sunrise, with langar","Jallianwala Bagh and the Partition Museum (closed Mondays)","Wagah border ceremony before sunset; go early for seats","Amritsari kulcha, lassi and the old-city dhabas"], how:"NH-44 via Murthal (stop for parathas), Ambala and Ludhiana. Stay 2 nights. Carry a scarf: heads are covered at the temple."},
  {name:"McLeodganj", emoji:"🏔️", vibe:"Little Lhasa, Dharamshala", dist:"480 km", time:"9–10 h", season:"Mar–Jun, Sep–Nov", alt:"Overnight Volvo bus, or fly to Kangra (Gaggal), ~1.5 h",
   hi:["Dalai Lama temple and Tibetan cafés","Triund trek (a day hike)","Bhagsu waterfall and Dharamkot"], how:"Long drive via Chandigarh and Una; split it or take the overnight bus. Plan 3+ nights."}
 ];
@@ -857,8 +861,8 @@ function renderCircuits(){
 $("#vibes").innerHTML=Object.entries(VIBES).filter(([k])=>k==="all"||CIRCUITS.some(c=>c.vibes.includes(k))).map(([k,v])=>`<button data-vibe="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
 renderCircuits();
 
-const HINDI={Agra:"आगरा",Jaipur:"जयपुर",Dehradun:"देहरादून",Kasauli:"कसौली",McLeodganj:"मैक्लोडगंज"};
-const NH={Agra:"YAMUNA EXPWY",Jaipur:"NH 48",Dehradun:"DEL–DDN EXPWY",Kasauli:"NH 44",McLeodganj:"NH 44 · NH 503"};
+const HINDI={Agra:"आगरा",Jaipur:"जयपुर",Dehradun:"देहरादून",Kasauli:"कसौली",Amritsar:"अमृतसर",McLeodganj:"मैक्लोडगंज"};
+const NH={Agra:"YAMUNA EXPWY",Jaipur:"NH 48",Dehradun:"DEL–DDN EXPWY",Kasauli:"NH 44",Amritsar:"NH 44",McLeodganj:"NH 44 · NH 503"};
 $("#drives").innerHTML=DRIVES.map(t=>`<article class="hwy">
   <div class="sign"><div class="sign-in">
     <span class="shield">${NH[t.name]||"NH"}</span>
